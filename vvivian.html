@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b13">
+<title>Christmas Wonderland with Julius</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:#071b13;color:white;
+ overflow-x:hidden;
+}
+header{
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(135deg,#083d27,#111);
+ border-bottom:2px solid gold;
+}
+.logo{font-size:35px}
+h1{color:#ffd76a;font-size:27px;margin:10px 0}
+header p{color:#eee;line-height:1.6}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:10px;padding:13px;background:#102b20;
+ position:sticky;top:0;z-index:5;
+}
+nav a{
+ color:white;text-decoration:none;
+ padding:9px 12px;border-radius:20px;
+ background:#20573a;font-size:13px;
+}
+.hero{
+ text-align:center;padding:40px 17px 30px;
+ background:radial-gradient(circle,#23643d,#071b13 75%);
+}
+.hero h2{font-size:32px;color:#ffdc79}
+.hero p{line-height:1.7;margin:15px 0}
+button,.btn{
+ border:0;border-radius:25px;padding:13px 19px;
+ background:#e5b83e;color:#172012;
+ font-weight:bold;cursor:pointer;font-size:15px;
+ text-decoration:none;display:inline-block;
+ margin:5px;
+}
+button:active{transform:scale(.97)}
+section{padding:35px 15px;max-width:950px;margin:auto}
+h2.heading{
+ text-align:center;color:#ffd76a;margin-bottom:20px;
+ font-size:25px;
+}
+.intro{text-align:center;line-height:1.7;color:#ddd}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;
+}
+.gift{
+ background:#123b29;border:1px solid #977d37;
+ border-radius:15px;padding:10px;text-align:center;
+ overflow:hidden;
+}
+.gift img{
+ width:100%;height:145px;object-fit:cover;
+ border-radius:10px;
+}
+.gift h3{margin:10px 0;color:#ffdf82}
+.gift p{font-size:13px;color:#ddd}
+.gift button{width:100%;margin:10px 0 2px}
+.panel{
+ background:#103322;padding:20px;border-radius:16px;
+ border:1px solid #b18b37;margin-top:18px;
+}
+input,textarea,select{
+ width:100%;padding:13px;margin:8px 0;
+ border:1px solid #b89b4b;border-radius:9px;
+ background:#f9f6e9;color:#182018;font-size:15px;
+}
+textarea{min-height:90px;resize:vertical}
+label{display:block;margin-top:10px;color:#ffdf82}
+.preview{
+ text-align:center;padding:20px;
+ background:#0a281a;border-radius:15px;
+ margin-top:15px;
+}
+.preview img{width:100%;max-width:300px;border-radius:12px}
+#result{display:none;overflow-wrap:anywhere}
+.linkbox{
+ background:#f4eacb;color:#15321f;padding:12px;
+ border-radius:9px;margin:12px 0;overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;padding:30px 12px;
+ background:#04130d;color:#e9d28a;
+ line-height:2;
+}
+.snow{
+ position:fixed;top:-20px;color:white;
+ animation:fall linear infinite;pointer-events:none;
+ z-index:10;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+@keyframes glow{
+ 50%{text-shadow:0 0 20px gold}
+}
+.hero h2{animation:glow 2s infinite}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .hero h2{font-size:46px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🎄🎁✨</div>
+ <h1>Christmas Wonderland with Julius</h1>
+ <p>Where Christmas love, happiness and gifts are shared!</p>
+</header>
+
+<nav>
+ <a href="#home">Home</a>
+ <a href="#gifts">Free Gifts</a>
+ <a href="#send">Send Gift</a>
+ <a href="#advertise">WhatsApp Ads</a>
+</nav>
+
+<div class="hero" id="home">
+ <h2>Merry Christmas! 🎅</h2>
+ <p>
+ Welcome to a magical Christmas world!<br>
+ Send a beautiful animated gift to someone you love.
+ Receive surprises and spread Christmas happiness.
+ </p>
+ <a href="#gifts" class="btn">🎁 Explore Gifts</a>
+ <a href="#send" class="btn">❤️ Send a Gift</a>
+</div>
+
+<section id="gifts">
+ <h2 class="heading">🎁 Choose Your Free Christmas Gift</h2>
+ <p class="intro">
+ Every gift comes with a personal message and a special
+ sharing link.
+ </p>
+
+ <div class="grid">
+
+  <div class="gift">
+   <img src="https://media.giphy.com/media/Pjx5EH1rozROv1PA4n/giphy.gif" alt="Christmas present">
+   <h3>🎁 Surprise Box</h3>
+   <p>A magical Christmas surprise.</p>
+   <button onclick="chooseGift(0)">Choose Gift</button>
+  </div>
+
+  <div class="gift">
+   <img src="https://media.giphy.com/media/oBYX9IU6ybykwSupSY/giphy.gif" alt="Christmas greeting">
+   <h3>💝 Christmas Love</h3>
+   <p>Send love and warm wishes.</p>
+   <button onclick="chooseGift(1)">Choose Gift</button>
+  </div>
+
+  <div class="gift">
+   <img src="https://media.giphy.com/media/QmDl1NCVCbpTNG0xbt/giphy.gif" alt="Christmas teddy bear">
+   <h3>🧸 Teddy Bear</h3>
+   <p>A lovely animated surprise.</p>
+   <button onclick="chooseGift(2)">Choose Gift</button>
+  </div>
+
+  <div class="gift">
+   <img src="https://media.giphy.com/media/2jMohENwDX2tRBv00M/giphy.gif" alt="Christmas animation">
+   <h3>🌟 Christmas Magic</h3>
+   <p>Share the Christmas spirit.</p>
+   <button onclick="chooseGift(3)">Choose Gift</button>
+  </div>
+
+ </div>
+</section>
+
+<section id="send">
+ <h2 class="heading">💌 Send Someone a Gift</h2>
+
+ <div class="panel">
+  <label>Your name</label>
+  <input id="sender" placeholder="Enter your name">
+
+  <label>Recipient's name</label>
+  <input id="receiver" placeholder="Who is receiving this gift?">
+
+  <label>Select your gift</label>
+  <select id="giftSelect" onchange="updatePreview()">
+   <option value="0">🎁 Surprise Box</option>
+   <option value="1">💝 Christmas Love</option>
+   <option value="2">🧸 Teddy Bear</option>
+   <option value="3">🌟 Christmas Magic</option>
+  </select>
+
+  <label>Your personal Christmas message</label>
+  <textarea id="message" placeholder="Write a beautiful Christmas message..."></textarea>
+
+  <div class="preview">
+   <img id="previewImg" src="https://media.giphy.com/media/Pjx5EH1rozROv1PA4n/giphy.gif" alt="Selected gift">
+   <p>✨ Your selected Christmas gift ✨</p>
+  </div>
+
+  <button onclick="createGift()" style="width:100%">
+   🎁 CREATE MY GIFT LINK
+  </button>
+
+  <div id="result" class="panel">
+   <h3 style="color:#ffdb75;text-align:center">
+    🎉 Your gift is ready!
+   </h3>
+   <p style="text-align:center;margin:12px">
+    Share this link with the recipient.
+   </p>
+   <div class="linkbox" id="giftLink"></div>
+   <button onclick="copyGiftLink()">📋 Copy Gift Link</button>
+   <button onclick="shareGift()">💚 Share Gift</button>
+  </div>
+ </div>
+</section>
+
+<section id="advertise">
+ <h2 class="heading">📢 Christmas WhatsApp Advertisements</h2>
+ <p class="intro">
+ Share our animated Christmas advertisements with friends.
+ Let everyone discover free Christmas gifts!
+ </p>
+
+ <div class="panel">
+  <div class="preview">
+   <img id="adGif"
+    src="https://media.giphy.com/media/Pjx5EH1rozROv1PA4n/giphy.gif"
+    alt="Christmas GIF advertisement">
+   <h2 style="color:#ffdc79;margin:15px 0">
+    🎄 FREE CHRISTMAS GIFTS! 🎁
+   </h2>
+   <p>Send a Christmas surprise to someone you love!</p>
+   <p style="color:#e6c85d;margin:12px">
+    Visit Christmas Wonderland with Julius.
+   </p>
+  </div>
+
+  <button onclick="shareAd()" style="width:100%">
+   💚 SHARE GIF + WEBSITE LINK
+  </button>
+
+  <button onclick="copyWebsite()" style="width:100%">
+   🔗 COPY WEBSITE LINK
+  </button>
+
+  <p style="font-size:12px;color:#ccc;text-align:center;margin-top:12px">
+   Share the GIF and website address together.
+   WhatsApp sharing availability depends on your device.
+  </p>
+ </div>
+</section>
+
+<section>
+ <h2 class="heading">❤️ Spread Christmas Happiness</h2>
+ <p class="intro">
+ A gift doesn't have to be expensive.
+ Sometimes a simple animated greeting and a beautiful
+ message can make someone's Christmas unforgettable.
+ </p>
+ <div style="text-align:center;margin-top:20px">
+  <a href="#send" class="btn">🎁 Send Happiness</a>
+ </div>
+</section>
+
+<footer>
+ <div style="font-size:30px">🎄🎅🎁</div>
+ <h3>Christmas Wonderland with Julius</h3>
+ <p>Giving is beautiful. Sharing is magical.</p>
+ <p>Made with ❤️ for Christmas</p>
+ <p>© 2026 Christmas Wonderland with Julius</p>
+</footer>
+
+<script>
+const gifts = [
+ "https://media.giphy.com/media/Pjx5EH1rozROv1PA4n/giphy.gif",
+ "https://media.giphy.com/media/oBYX9IU6ybykwSupSY/giphy.gif",
+ "https://media.giphy.com/media/QmDl1NCVCbpTNG0xbt/giphy.gif",
+ "https://media.giphy.com/media/2jMohENwDX2tRBv00M/giphy.gif"
+];
+
+const names = [
+ "Surprise Box",
+ "Christmas Love",
+ "Teddy Bear",
+ "Christmas Magic"
+];
+
+let selectedGift = 0;
+
+function chooseGift(n){
+ selectedGift=n;
+ document.getElementById("giftSelect").value=n;
+ updatePreview();
+ document.getElementById("send").scrollIntoView({behavior:"smooth"});
+}
+
+function updatePreview(){
+ selectedGift=Number(document.getElementById("giftSelect").value);
+ document.getElementById("previewImg").src=gifts[selectedGift];
+}
+
+function encodeGift(data){
+ const bytes=new TextEncoder().encode(JSON.stringify(data));
+ let binary="";
+ bytes.forEach(b=>binary+=String.fromCharCode(b));
+ return btoa(binary);
+}
+
+function decodeGift(encoded){
+ const binary=atob(encoded);
+ const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function getWebsite(){
+ return location.href.split("#")[0];
+}
+
+function createGift(){
+ const sender=document.getElementById("sender").value.trim();
+ const receiver=document.getElementById("receiver").value.trim();
+ const message=document.getElementById("message").value.trim();
+
+ if(!sender||!receiver||!message){
+  alert("Please enter your name, recipient's name and message.");
+  return;
+ }
+
+ const gift={
+  sender,
+  receiver,
+  message,
+  gift:selectedGift,
+  date:new Date().toISOString()
+ };
+
+ const link=getWebsite()+"#gift="+encodeGift(gift);
+
+ document.getElementById("giftLink").textContent=link;
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function copyGiftLink(){
+ const link=document.getElementById("giftLink").textContent;
+ navigator.clipboard.writeText(link)
+ .then(()=>alert("Gift link copied! Share it with your recipient."))
+ .catch(()=>prompt("Copy your gift link:",link));
+}
+
+async function shareGift(){
+ const link=document.getElementById("giftLink").textContent;
+ const text="🎁 You have received a Christmas gift! Open your surprise here:";
+ await shareGifAndLink(gifts[selectedGift],text,link);
+}
+
+async function copyWebsite(){
+ const link=getWebsite();
+ try{
+  await navigator.clipboard.writeText(link);
+  alert("Website link copied!");
+ }catch(e){
+  prompt("Copy your website link:",link);
+ }
+}
+
+async function shareAd(){
+ const link=getWebsite();
+ const text="🎄 FREE CHRISTMAS GIFTS! 🎁\nSend and receive beautiful Christmas surprises at Christmas Wonderland with Julius!";
+ await shareGifAndLink(gifts[0],text,link);
+}
+
+async function shareGifAndLink(gifUrl,text,link){
+ try{
+  const response=await fetch(gifUrl);
+  if(!response.ok)throw new Error("GIF unavailable");
+  const blob=await response.blob();
+  const file=new File([blob],"christmas-gift.gif",{type:"image/gif"});
+
+  if(navigator.canShare && navigator.canShare({files:[file]}) && navigator.share){
+   await navigator.share({
+    title:"Christmas Wonderland with Julius",
+    text:text+"\n"+link,
+    url:link,
+    files:[file]
+   });
+   return;
+  }
+  throw new Error("GIF sharing unavailable");
+ }catch(error){
+  const whatsapp="https://wa.me/?text="+encodeURIComponent(text+"\n"+link);
+  window.open(whatsapp,"_blank");
+  alert("The WhatsApp message contains your clickable website link. If the GIF was not attached, save the GIF from the website and add it to your WhatsApp Status separately.");
+ }
+}
+
+function showReceivedGift(data){
+ if(!data||!Number.isInteger(data.gift)||!gifts[data.gift])return;
+
+ document.body.innerHTML=`
+ <div style="min-height:100vh;background:radial-gradient(circle,#23643d,#071b13);
+ color:white;text-align:center;padding:35px 18px;font-family:Arial">
+ <div style="font-size:55px">🎄🎁✨</div>
+ <h1 style="color:#ffdc79;margin:20px 0">A Christmas Surprise!</h1>
+ <p style="font-size:19px">Hello, ${escapeHTML(data.receiver)} ❤️</p>
+ <p style="margin:15px">Someone special has sent you a gift!</p>
+ <div id="closedGift" style="margin:30px auto">
+ <div style="font-size:100px">🎁</div>
+ <button onclick="revealGift()">OPEN YOUR GIFT 🎉</button>
+ </div>
+ <div id="openedGift" style="display:none">
+ <img src="${gifts[data.gift]}" style="width:100%;max-width:350px;border-radius:15px">
+ <h2 style="color:#ffdc79;margin:20px">From ${escapeHTML(data.sender)}</h2>
+ <div style="background:#16432d;padding:20px;border-radius:15px;line-height:1.8">
+ ${escapeHTML(data.message)}
+ </div>
+ <p style="margin:20px">Merry Christmas! 🎅</p>
+ </div>
+ <a href="${escapeHTML(getWebsite())}" style="color:#ffdc79;display:inline-block;margin:25px">
+ Visit Christmas Wonderland
+ </a>
+ </div>`;
+
+ window.revealGift=function(){
+  document.getElementById("closedGift").style.display="none";
+  document.getElementById("openedGift").style.display="block";
+ };
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+ })[c]);
+}
+
+function loadGift(){
+ const match=location.hash.match(/^#gift=(.+)$/);
+ if(!match)return;
+ try{
+  const data=decodeGift(match[1]);
+  if(data.sender&&data.receiver&&data.message){
+   showReceivedGift(data);
+  }
+ }catch(e){
+  alert("This gift link is invalid or damaged.");
+ }
+}
+
+for(let i=0;i<18;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"%";
+ snow.style.animationDuration=(5+Math.random()*8)+"s";
+ snow.style.animationDelay=Math.random()*8+"s";
+ document.body.appendChild(snow);
+}
+
+loadGift();
+</script>
+</body>
+</html>
